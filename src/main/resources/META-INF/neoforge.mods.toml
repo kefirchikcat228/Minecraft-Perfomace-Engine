@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="mpe"
+version="0.1.0-alpha"
+displayName="Minecraft Performance Engine"
+authors="MPE Team"
+description='''A cautious, modular performance monitor and adaptive helper for low-end Minecraft devices.'''
+displayURL="https://github.com/kefirchikcat228/Minecraft-Perfomace-Engine"
+
+[[dependencies.mpe]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.mpe]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

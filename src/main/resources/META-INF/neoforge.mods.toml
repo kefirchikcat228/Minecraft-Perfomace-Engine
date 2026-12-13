@@ -4,10 +4,10 @@ license="MIT"
 
 [[mods]]
 modId="mpe"
-version="0.1.0-alpha"
+version="0.2.0-beta"
 displayName="Minecraft Performance Engine"
 authors="MPE Team"
-description='''A cautious, modular performance monitor and adaptive helper for low-end Minecraft devices.'''
+description='''A modular client performance toolkit with monitoring and adaptive view-distance control.'''
 displayURL="https://github.com/kefirchikcat228/Minecraft-Perfomace-Engine"
 
 [[dependencies.mpe]]

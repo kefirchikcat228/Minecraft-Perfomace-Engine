@@ -1,0 +1,53 @@
+{
+  "name": "MPE Performance Pack - Helio G80",
+  "version": "0.2.0-beta",
+  "minecraft": "1.21.1",
+  "loader": "NeoForge",
+  "loader_range": "21.1.x",
+  "java": 21,
+  "target_device": "Samsung Galaxy A32 4G / MediaTek Helio G80 / 4 GB RAM",
+  "dependencies": [
+    {
+      "name": "Minecraft Performance Engine",
+      "version": "0.2.0-beta",
+      "artifact": "built from this repository",
+      "client": true
+    },
+    {
+      "name": "Sodium",
+      "version": "mc1.21.1-0.8.13-neoforge",
+      "modrinth_version_id": "uMOpc5uV",
+      "client": true
+    },
+    {
+      "name": "ImmediatelyFast",
+      "version": "1.6.15+1.21.1-neoforge",
+      "modrinth_version_id": "EJzmEPZV",
+      "client": true
+    },
+    {
+      "name": "ModernFix",
+      "version": "5.27.12+mc1.21.1",
+      "modrinth_version_id": "iFmzYK6q",
+      "client": true
+    },
+    {
+      "name": "FerriteCore",
+      "version": "7.0.0-neoforge",
+      "modrinth_version_id": "BkJB5PPB",
+      "client": true
+    }
+  ],
+  "required_existing_mods": [
+    "Create (NeoForge 1.21.1)",
+    "Sable (NeoForge 1.21.1)",
+    "Create Aeronautics (NeoForge 1.21.1)"
+  ],
+  "excluded_by_default": [
+    "Embeddium (alternative to Sodium)",
+    "Entity Culling (hold for moving-contraption testing)",
+    "Lithium (hold for logic compatibility testing)",
+    "Iris/Oculus shaders"
+  ],
+  "note": "Pinned compatibility baseline; in-game verification on Galaxy A32 is still required."
+}

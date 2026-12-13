@@ -1,0 +1,9 @@
+# MPE client profile tuned conservatively for Helio G80 / 4 GB RAM
+[adaptive_engine]
+enabled = true
+low_fps_threshold = 25
+recovery_fps_threshold = 45
+minimum_render_distance = 4
+
+[interface]
+show_hud = true

@@ -1,4 +1,4 @@
-name: Build MPE
+name: Build MPE and Performance Pack
 
 on:
   push:
@@ -32,10 +32,49 @@ jobs:
       - name: Build mod
         run: gradle --no-daemon build
 
-      - name: Upload JAR
+      - name: Assemble Helio G80 performance pack
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="dist/MPE-Performance-Pack-0.2.0-beta"
+          mkdir -p "$ROOT/mods" "$ROOT/config"
+          cp build/libs/mpe-0.2.0-beta.jar "$ROOT/mods/"
+
+          download_mod() {
+            local version_id="$1"
+            local output="$2"
+            local metadata url
+            metadata="$(curl -fsSL "https://api.modrinth.com/v2/version/$version_id")"
+            url="$(printf '%s' "$metadata" | jq -r '.files[] | select(.primary == true) | .url' | head -n 1)"
+            if [ -z "$url" ] || [ "$url" = "null" ]; then
+              echo "No primary Modrinth file found for version $version_id" >&2
+              exit 1
+            fi
+            curl -fL --retry 3 "$url" -o "$ROOT/mods/$output"
+            test -s "$ROOT/mods/$output"
+          }
+
+          download_mod "uMOpc5uV" "sodium-neoforge-1.21.1-0.8.13.jar"
+          download_mod "EJzmEPZV" "immediatelyfast-neoforge-1.21.1-1.6.15.jar"
+          download_mod "iFmzYK6q" "modernfix-neoforge-1.21.1-5.27.12.jar"
+          download_mod "BkJB5PPB" "ferritecore-neoforge-1.21.1-7.0.0.jar"
+
+          cp pack/README_RU.md "$ROOT/README_RU.md"
+          cp pack/manifest.json "$ROOT/manifest.json"
+          cp pack/config/mpe-client.toml "$ROOT/config/mpe-client.toml"
+          (cd dist && zip -qr "MPE-Performance-Pack-0.2.0-beta.zip" "MPE-Performance-Pack-0.2.0-beta")
+
+          mkdir -p dist/source
+          zip -qr "dist/MPE-Source-Project-0.2.0-beta.zip" . \
+            -x ".git/*" ".gradle/*" "build/*" "dist/*"
+
+      - name: Upload complete project artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: MPE-0.2.0-beta
-          path: build/libs/*.jar
+          name: MPE-0.2.0-beta-Full-Project
+          path: |
+            build/libs/mpe-0.2.0-beta.jar
+            dist/MPE-Performance-Pack-0.2.0-beta.zip
+            dist/MPE-Source-Project-0.2.0-beta.zip
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
